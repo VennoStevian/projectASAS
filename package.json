@@ -1,0 +1,29 @@
+{
+  "name": "pendataan",
+  "version": "1.0.0",
+  "description": "Aplikasi web pendataan kondisi siswa dengan Node.js, Express, EJS, dan MySQL2",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "ejs",
+    "mysql2"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.26.0",
+    "pdfkit": "^0.21.0"
+  }
+}

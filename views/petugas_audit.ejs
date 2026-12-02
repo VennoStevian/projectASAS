@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Audit Log</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen flex">
+    <aside class="w-64 bg-slate-900 text-white flex flex-col justify-between p-5">
+        <div>
+            <div class="flex items-center gap-2.5 mb-8 px-2">
+                <span class="bg-blue-600 text-white p-2 rounded-xl">🏫</span>
+                <span class="font-bold text-sm leading-tight">Pendataan<br><span class="text-sky-300 font-normal text-xs">Kondisi Siswa</span></span>
+            </div>
+            <nav class="space-y-1.5 text-sm">
+                <a href="/petugas/dashboard" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800">📊 Dashboard</a>
+                <a href="/petugas/daftar" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800">📋 Daftar Pengajuan</a>
+                <a href="/petugas/audit-log" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-blue-600 text-white font-semibold">🕒 Audit Log</a>
+            </nav>
+        </div>
+        <a href="/logout" class="flex items-center gap-2 px-4 py-2.5 text-sm text-sky-300 hover:bg-slate-800 rounded-xl font-medium">🚪 Logout</a>
+    </aside>
+
+    <main class="flex-1 p-8">
+        <div class="bg-white rounded-2xl p-6 border border-blue-100 shadow-sm">
+            <h1 class="text-xl font-bold text-slate-800 mb-4">Riwayat Aktivitas (Audit Log)</h1>
+
+            <% const safeLogs = Array.isArray(logs) ? logs : []; %>
+            <% const gagalLoginLogs = safeLogs.filter(item => (item.aksi || '').toLowerCase() === 'login_gagal'); %>
+
+            <% if (gagalLoginLogs.length > 0) { %>
+                <div class="mb-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 flex items-center justify-between">
+                    <div>
+                        <span class="font-bold">Alert Keamanan:</span> Terdapat <span class="font-bold"><%= gagalLoginLogs.length %></span> percobaan login gagal tercatat pada riwayat audit.
+                    </div>
+                </div>
+            <% } %>
+
+            <table class="w-full text-sm text-left border-collapse">
+                <thead>
+                    <tr class="bg-blue-50 text-slate-700">
+                        <th class="p-3 rounded-tl-xl">No</th>
+                        <th class="p-3">Pengguna</th>
+                        <th class="p-3">Aksi</th>
+                        <th class="p-3">ID Pengajuan</th>
+                        <th class="p-3 rounded-tr-xl">Waktu</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <% safeLogs.forEach((log, i) => { %>
+                        <% const isGagal = (log.aksi || '').toLowerCase() === 'login_gagal'; %>
+                        <tr class="<%= isGagal ? 'bg-red-50 hover:bg-red-100/70' : 'hover:bg-slate-50' %>">
+                            <td class="p-3"><%= i + 1 %></td>
+                            <td class="p-3 font-medium <%= isGagal ? 'text-red-900' : 'text-slate-800' %>">
+                                <%= log.nama || 'Tidak diketahui' %>
+                            </td>
+                            <td class="p-3">
+                                <% if (isGagal) { %>
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-red-100 border border-red-300 px-2.5 py-0.5 text-xs font-bold text-red-700 uppercase">
+                                        ⚠️ <%= log.aksi %>
+                                    </span>
+                                <% } else { %>
+                                    <span class="uppercase text-xs font-bold text-blue-700"><%= log.aksi %></span>
+                                <% } %>
+                            </td>
+                            <td class="p-3"><%= log.pengajuan_id ? '#' + log.pengajuan_id : '-' %></td>
+                            <td class="p-3 text-slate-500"><%= log.waktu ? new Date(log.waktu).toLocaleString('id-ID') : '-' %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

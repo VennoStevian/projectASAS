@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Petugas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen flex">
+    <aside class="w-64 bg-slate-900 text-white flex flex-col justify-between p-5">
+        <div>
+            <div class="flex items-center gap-2.5 mb-8 px-2">
+                <span class="bg-blue-600 text-white p-2 rounded-xl">🏫</span>
+                <span class="font-bold text-sm leading-tight">Pendataan<br><span class="text-sky-300 font-normal text-xs">Kondisi Siswa</span></span>
+            </div>
+            <nav class="space-y-1.5 text-sm">
+                <a href="/petugas/dashboard" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-blue-600 text-white font-semibold">📊 Dashboard</a>
+                <a href="/petugas/daftar" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800">📋 Daftar Pengajuan</a>
+                <a href="/petugas/audit-log" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800">🕒 Audit Log</a>
+            </nav>
+        </div>
+        <a href="/logout" class="flex items-center gap-2 px-4 py-2.5 text-sm text-sky-300 hover:bg-slate-800 rounded-xl font-medium">🚪 Logout</a>
+    </aside>
+
+    <main class="flex-1 p-8">
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-800">📊 Dashboard Petugas</h1>
+                <p class="text-xs text-slate-500">Ringkasan jumlah pengajuan siswa berdasarkan status (tanpa nama atau alamat)</p>
+            </div>
+            <span class="bg-white px-4 py-1.5 rounded-full text-sm font-medium text-slate-700 border border-blue-100">👤 <%= user.nama %></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="bg-white p-5 rounded-2xl border border-blue-100 shadow-sm">
+                <span class="inline-block p-2 rounded-lg bg-slate-100 text-slate-700 mb-2">📄</span>
+                <p class="text-2xl font-bold text-slate-800"><%= counts.belum_ditinjau %></p>
+                <p class="text-xs text-slate-500">Belum Ditinjau</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-blue-100 shadow-sm">
+                <span class="inline-block p-2 rounded-lg bg-sky-100 text-sky-700 mb-2">💬</span>
+                <p class="text-2xl font-bold text-slate-800"><%= counts.perlu_komunikasi %></p>
+                <p class="text-xs text-slate-500">Perlu Komunikasi</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-blue-100 shadow-sm">
+                <span class="inline-block p-2 rounded-lg bg-indigo-100 text-indigo-700 mb-2">🤝</span>
+                <p class="text-2xl font-bold text-slate-800"><%= counts.dirujuk_bk %></p>
+                <p class="text-xs text-slate-500">Dirujuk BK</p>
+            </div>
+            <div class="bg-blue-50/80 p-5 rounded-2xl border border-blue-100 shadow-sm">
+                <span class="inline-block p-2 rounded-lg bg-blue-100 text-blue-700 mb-2">📘</span>
+                <p class="text-2xl font-bold text-slate-800"><%= counts.dalam_pendampingan %></p>
+                <p class="text-xs text-slate-600">Dalam Pendampingan</p>
+            </div>
+            <div class="bg-cyan-50/80 p-5 rounded-2xl border border-cyan-100 shadow-sm">
+                <span class="inline-block p-2 rounded-lg bg-cyan-100 text-cyan-700 mb-2">✅</span>
+                <p class="text-2xl font-bold text-slate-800"><%= counts.selesai %></p>
+                <p class="text-xs text-slate-600">Selesai</p>
+            </div>
+        </div>
+
+        <a href="/petugas/export-pdf"
+            class="inline-flex items-center justify-center gap-2 w-full md:w-2/3 py-3.5 rounded-xl bg-gradient-to-r from-blue-700 to-sky-600 text-white font-semibold shadow hover:opacity-95">
+            ⬇️ Export Laporan (PDF)
+        </a>
+    </main>
+</body>
+</html>

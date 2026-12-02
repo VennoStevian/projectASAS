@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk & Daftar - Pendataan Kondisi Siswa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100 flex items-center justify-center p-4">
+  <% const currentTab = (typeof activeTab !== 'undefined' && activeTab) ? activeTab : 'login'; %>
+
+  <div class="w-full max-w-4xl bg-white rounded-2xl shadow-lg overflow-hidden grid grid-cols-1 md:grid-cols-12">
+    <!-- Panel Kiri -->
+    <div class="md:col-span-5 bg-gradient-to-br from-blue-800 via-blue-700 to-blue-600 text-white p-8 flex flex-col justify-between">
+      <div>
+        <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-xl mb-5">
+          🏫
+        </div>
+        <h1 class="text-2xl font-bold leading-snug">Pendataan Kondisi Siswa</h1>
+        <p class="text-sm text-blue-100 mt-2">
+          Bersama Mendukung Pendidikan yang Lebih Baik
+        </p>
+
+        <div class="mt-8 bg-white/10 rounded-xl p-5 text-center">
+          <div class="text-3xl mb-2">🎓📘</div>
+          <p class="text-xs text-blue-100">
+            Layanan Bimbingan &amp; Dukungan Kesejahteraan Siswa
+          </p>
+        </div>
+      </div>
+
+      <p class="text-xs text-blue-200 mt-8">
+        © 2026 Pendataan Kondisi Siswa
+      </p>
+    </div>
+
+    <!-- Panel Kanan -->
+    <div class="md:col-span-7 p-8">
+      <!-- Switcher Tab -->
+      <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-6">
+        <button
+          type="button"
+          id="btnTabLogin"
+          onclick="switchTab('login')"
+          class="py-2 text-sm font-semibold rounded-lg transition <%= currentTab === 'login' ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-slate-800' %>"
+        >
+          Login
+        </button>
+        <button
+          type="button"
+          id="btnTabRegister"
+          onclick="switchTab('register')"
+          class="py-2 text-sm font-semibold rounded-lg transition <%= currentTab === 'register' ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-slate-800' %>"
+        >
+          Register Siswa
+        </button>
+      </div>
+
+      <!-- FORM LOGIN -->
+      <div id="panelLogin" class="<%= currentTab === 'login' ? '' : 'hidden' %>">
+        <h2 class="text-2xl font-bold text-slate-800 text-center">Masuk ke Akun Anda</h2>
+        <p class="text-sm text-slate-500 text-center mt-1 mb-5">Silakan login untuk melanjutkan</p>
+
+        <% if (typeof regSuccess !== 'undefined' && regSuccess) { %>
+          <div class="mb-4 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm">
+            <%= regSuccess %>
+          </div>
+        <% } %>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+          <div class="mb-4 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm">
+            <%= error %>
+          </div>
+        <% } %>
+
+        <form action="/login" method="POST" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Username</label>
+            <input
+              type="text"
+              name="username"
+              required
+              placeholder="Masukkan username"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+            <input
+              type="password"
+              name="password"
+              required
+              placeholder="Masukkan password"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-700 to-blue-600 hover:from-blue-800 hover:to-blue-700 text-white font-semibold text-sm shadow transition"
+          >
+            Login
+          </button>
+        </form>
+      </div>
+
+      <!-- FORM REGISTER -->
+      <div id="panelRegister" class="<%= currentTab === 'register' ? '' : 'hidden' %>">
+        <h2 class="text-2xl font-bold text-slate-800 text-center">Daftar Akun Siswa</h2>
+        <p class="text-sm text-slate-500 text-center mt-1 mb-5">Buat akun baru untuk mengisi pendataan</p>
+
+        <% if (typeof regError !== 'undefined' && regError) { %>
+          <div class="mb-4 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm">
+            <%= regError %>
+          </div>
+        <% } %>
+
+        <form action="/register" method="POST" class="space-y-3.5">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap</label>
+            <input
+              type="text"
+              name="nama"
+              required
+              placeholder="Contoh: Ahmad Fauzi"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Username</label>
+              <input
+                type="text"
+                name="username"
+                required
+                placeholder="Contoh: siswa06"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Kelas</label>
+              <input
+                type="text"
+                name="kelas"
+                maxlength="20"
+                placeholder="Contoh: XI RPL"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+              <input
+                type="password"
+                name="password"
+                required
+                minlength="6"
+                placeholder="Minimal 6 karakter"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Konfirmasi Password</label>
+              <input
+                type="password"
+                name="confirm_password"
+                required
+                minlength="6"
+                placeholder="Ulangi password"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-700 to-blue-600 hover:from-blue-800 hover:to-blue-700 text-white font-semibold text-sm shadow transition"
+          >
+            Daftar Akun
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      const panelLogin = document.getElementById('panelLogin');
+      const panelRegister = document.getElementById('panelRegister');
+      const btnLogin = document.getElementById('btnTabLogin');
+      const btnRegister = document.getElementById('btnTabRegister');
+
+      if (tab === 'register') {
+        panelLogin.classList.add('hidden');
+        panelRegister.classList.remove('hidden');
+
+        btnRegister.className = 'py-2 text-sm font-semibold rounded-lg transition bg-white text-blue-700 shadow-sm';
+        btnLogin.className = 'py-2 text-sm font-semibold rounded-lg transition text-slate-600 hover:text-slate-800';
+      } else {
+        panelRegister.classList.add('hidden');
+        panelLogin.classList.remove('hidden');
+
+        btnLogin.className = 'py-2 text-sm font-semibold rounded-lg transition bg-white text-blue-700 shadow-sm';
+        btnRegister.className = 'py-2 text-sm font-semibold rounded-lg transition text-slate-600 hover:text-slate-800';
+      }
+    }
+  </script>
+</body>
+</html>
